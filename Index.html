@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steelflix - Ma Collection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">STEEL<span>FLIX</span></h1>
+        <div class="nav-links">
+            <button onclick="showSection('library')">Collection</button>
+            <button onclick="showSection('stats')">Stats</button>
+            <button class="scan-nav-btn" onclick="toggleScanner(true)">📷 Scan</button>
+            <button class="add-nav-btn" onclick="toggleModal(true)">+ Manuel</button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="library" class="active">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Rechercher dans ma collection..." onkeyup="filterCollection()">
+            </div>
+            <div class="grid" id="collectionGrid"></div>
+        </section>
+
+        <section id="stats">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3 id="totalCount">0</h3>
+                    <p>Steelbooks</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalValue">0€</h3>
+                    <p>Valeur Totale</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgPrice">0€</h3>
+                    <p>Prix Moyen</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="mostExpensive">-</h3>
+                    <p>Plus grande valeur</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Détails du Steelbook</h2>
+            <input type="text" id="title" placeholder="Titre du film">
+            <input type="number" id="price" placeholder="Prix d'achat (€)">
+            <input type="number" id="value" placeholder="Valeur actuelle estimée (€)">
+            <div class="file-input">
+                <label>Photo de la pochette :</label>
+                <input type="file" id="image" accept="image/*">
+            </div>
+            <div class="modal-actions">
+                <button class="save-btn" onclick="addSteelbook()">Enregistrer</button>
+                <button class="cancel-btn" onclick="toggleModal(false)">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="scannerModal" class="modal">
+        <div class="modal-content">
+            <h2>Scanner le code-barres</h2>
+            <div id="reader"></div>
+            <button class="cancel-btn" onclick="toggleScanner(false)" style="margin-top: 20px; width: 100%;">Fermer la caméra</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
